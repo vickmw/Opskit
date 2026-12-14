@@ -1,5 +1,17 @@
 #!/usr/bin/ env bash
-set -euo ppipefall
+set -euo pipefail
+emit_json(){
+	local-code=$1
+	local-status=$2
+	local-total=$3
+	local-used=$4
+	local-pct=$5
+	local_msg=$6
+printf '{"script": "memwatch", "code": %d, "status": "%s", "total": %d, "used": %d, "pct": %d, "message": "%s"}\n' \
+	        "$code" "$status" "$total" "$used" "$pct" "$msg"
+    exit "$code"
+}
+
 mem_total=$(free -m | awk 'NR==2{print $2}')
 mem_used=$(free -m | awk 'NR==2{print $3}')
 mem_pct=$((mem_used * 100 / mem_total))
