@@ -1,4 +1,4 @@
-#!usr/bin/ env bash
+#!usr/bin/env bash
 set -euo pipefail
 rpt="/tmp/memwatch_$$.log"
 
@@ -9,4 +9,4 @@ cleanup() {
 	pkill -P $$ 2>/dev/null || true
 	exit "$exit_code"
 }
-exit cleanup EXIT ERR INT TERM
+trap cleanup EXIT 

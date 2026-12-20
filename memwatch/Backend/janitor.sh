@@ -8,7 +8,7 @@ cleanup () {
 	exit "$exit_code"
 
 }
-trap cleanupEXIT INT ERR TERM
+trap cleanup EXIT INT ERR TERM
 main () {
 	local recent_logs
 	local top_procs
