@@ -16,6 +16,7 @@ mem_total=$(free -m | awk 'NR==2{print $2}')
 mem_used=$(free -m | awk 'NR==2{print $3}')
 mem_pct=$((mem_used * 100 / mem_total))
 
+
 [[ -z "$mem_total" || -z "$mem_used" ]] && exit 2
 
 printf '{"total": %d, "used": %d, "pct": %d}\n' "$mem_total" "$mem_used" "$mem_pct"
@@ -28,3 +29,8 @@ if ! [[ $mem_total =~ ^[0-9]+$ && $mem_used =~ ^[0-9]+$ ]] || (( mem_total == 0 
             echo "memwatch: bad input: '$line'" >&2; exit 2
 fi
 mem_pct=$(( mem_used * 100 / mem_total ))
+
+log="${MEMWATCH_LOG:-$HOME/Opskit/logs/memwatch.log}"
+mkdir -p "$(dirname "$log")"
+printf '{"ts":"%s","total":%d,"used":%d,"pct":%d}\n' \
+	    "$(date -Iseconds)" "$mem_total" "$mem_used" "$mem_pct" | tee -a "$log"
